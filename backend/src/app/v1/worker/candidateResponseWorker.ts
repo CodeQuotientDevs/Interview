@@ -30,7 +30,7 @@ export class CandidateResponseWorker{
         const agent = await InterviewAgent.create({
             candidate: attempt,
             interview: interviewObj, 
-            modelToUse: "gemini-2.5-pro",
+            modelToUse: "gemini-3.8-flash",
             user: null,
         });
         const report = await agent.generateReport();

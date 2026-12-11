@@ -443,7 +443,11 @@ export class InterviewAgent {
         }
         const response = await agent.invoke(
             {
-                messages: messages.map(ele => ele.message),
+                messages: [
+                    ...messages.map(ele => ele.message),
+                    // Gemini rejects a request that ends with a model turn, and the interview ends with the interviewer's message.
+                    new HumanMessage("The interview has ended. Evaluate the candidate and give the report."),
+                ],
             }
         );
         return response.structuredResponse;
